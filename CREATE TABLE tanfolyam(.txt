@@ -1,0 +1,20 @@
+CREATE TABLE tanfolyam(
+	tkod INT PRIMARY KEY,
+	megneveze VARCHAR2(100) NOT NULL,
+	tipus VARCHAR2(30),
+	ar INT CHECK (ar>0)
+);
+
+CREATE TABLE resztvevo(
+	tajszam CHAR(13) PRIMARY KEY,
+	nev VARCHAR2(80) NOT NULL,
+	lakcim VARCHAR2(150)
+
+);	
+
+CREATE TABLE befizetes (
+	befizetes_id INT PRIMARY KEY,
+	tkod INT NOT NULL REFERENCES tanfolyan(tkod),
+	diak_id CHAR(13) NOT NULL REFERENCES resztvevo(tajszan),
+	osszeg INT CHECK (osszeg > 0)
+);
