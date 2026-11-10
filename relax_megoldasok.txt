@@ -1,0 +1,62 @@
+4. feladat – RelaX megoldások
+
+1. A "Horror" műfajú könyvek címe és ára
+π cim, ar (σ mufaj='Horror' (konyv))
+
+2. A könyvek címe és a hozzájuk tartozó szerző neve együtt
+π cim, nev (
+    konyv ⨝ konyv.szerzo = szerzo.szkod szerzo
+)
+
+3. A 'brit' nemzetiségű szerzők könyveinek címei
+π cim (
+    σ nemzetiseg='brit' (szerzo)
+    ⨝ szerzo.szkod = konyv.szerzo konyv
+)
+
+4. Hány darab 'Fantasy' műfajú könyv található az adatbázisban?
+γ count(kkod)→db (
+    σ mufaj='Fantasy' (konyv)
+)
+
+5. Add meg a legolcsóbb könyv címét és árát!
+π cim, ar (
+    σ ar = minar (
+        konyv × γ min(ar)→minar (konyv)
+    )
+)
+
+6. Melyik a legdrágább könyv? Add meg az összes adatát!
+σ ar = maxar (
+    konyv × γ max(ar)→maxar (konyv)
+)
+
+7. Listázd ki a 2000-nél drágább könyvek címét és a szerző nevét!
+π cim, nev (
+    σ ar > 2000 (konyv)
+    ⨝ konyv.szerzo = szerzo.szkod szerzo
+)
+
+8. Mennyi a könyvek átlagos ára műfajonként? Add meg a műfajt és az átlagárat!
+γ mufaj; avg(ar)→atlagar (konyv)
+
+9. Mennyi a könyvek összértéke (árak összege) szerzőnként? Add meg a szerző nevét és az árak összegét!
+π nev, osszeg (
+    szerzo
+    ⨝ szkod=szerzo
+    (γ szerzo; sum(ar)→osszeg (konyv))
+)
+
+10. Írd ki azoknak a könyveknek a címét, amelyek ára meghaladja az átlagos könyvárat!
+π cim (
+    σ ar > atlag (
+        konyv × γ avg(ar)→atlag (konyv)
+    )
+)
+
+11. Melyik szerzőhöz mennyi könyv tartozik? Add meg a szerző nevét és a könyvei darabszámát!
+π nev, darab (
+    szerzo
+    ⨝ szkod=szerzo
+    (γ szerzo; count(kkod)→darab (konyv))
+)
